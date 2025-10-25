@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html ng-app="allergiesWeb">
+<head>
+  <meta charset="utf-8" />
+  <title>Guest Allergies List</title>
+
+  <!-- AngularJS 1.2 -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.26/angular.min.js"></script>
+
+  <!-- Axios for API calls -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- Metawidget libraries -->
+  <script src="libs/metawidget-core.min.js"></script>
+  <script src="libs/metawidget-angular.min.js"></script>
+
+  <!-- Styles -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    #metawidget {
+      border: 1px solid #cccccc;
+      width: 300px;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 20px auto;
+      display: block;
+    }
+
+    #metawidget button {
+      display: block;
+      margin: 10px auto 0px;
+    }
+
+    #table-guests {
+      margin: 20px auto;
+      width: 80%;
+      max-width: 600px;
+      border-collapse: collapse;
+    }
+
+    #table-guests table,
+    #table-guests th,
+    #table-guests td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    #table-guests th {
+      background-color: #f2f2f2;
+    }
+
+    .flex-container {
+        display: flex; 
+        gap: 20px; 
+    }
+
+    .box {
+        flex: 1; 
+        padding: 20px;
+        border: 1px solid #ccc;
+    }
+
+    #guest-info {
+        margin: 20px auto;
+        width: 80%;
+        max-width: 600px;
+        border-collapse: collapse;
+        border: 1rem;
+      }
+      #guest-info table,
+      #guest-info th,
+      #guest-info td {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+      #guest-info th {
+        background-color: #f2f2f2;
+      }
+
+
+      #table-allergies {
+        margin: 20px auto;
+        width: 80%;
+        max-width: 600px;
+        border-collapse: collapse;
+        border: 1rem;
+      }
+      #table-allergies table,
+      #table-allergies th,
+      #table-allergies td {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+      #table-allergies th {
+        background-color: #f2f2f2;
+      }
+      
+  </style>
+</head>
+
+<body ng-controller="allergiesController">
+    <a href="/"><button type="button">Back to Home</button></a>
+    <div class="flex-container">
+        <div class="box">
+            <h1>Allergie Form</h1>
+
+            <!-- Metawidget Form -->
+            <metawidget id="metawidget" ng-model="allergie" config="metawidgetConfig">
+                <button ng-click="save()">Save allergie</button>
+            </metawidget>
+        </div>
+        <div class="box">
+            <h1>Guest Info</h1>
+            <div id="guest-info"></div>
+            <h2>Allergie List</h2>
+            
+            <!-- Metawidget Table: bind allergies array directly -->
+            <metawidget ng-model="allergies" config="metawidgetConfigTable">
+            </metawidget>
+
+        </div>
+    </div>
+    
+  <script src="allergies.js"></script>
+
+</body>
+</html>

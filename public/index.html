@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html ng-app="insigniaWeb">
+  <head>
+    <meta charset="utf-8" />
+    <title>Insignia Financial test</title>
+
+    <!-- AngularJS v1.x -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.26/angular.min.js"></script>
+
+    <!-- Axios for API calls -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- Metawidget libraries -->
+    <script src="libs/metawidget-core.min.js"></script>
+    <script src="libs/metawidget-angular.min.js"></script>
+
+    <style>
+      p {
+        text-align: center;
+      }
+      #metawidget {
+        border: 1px solid #cccccc;
+        width: 275px;
+        border-radius: 10px;
+        padding: 10px;
+        margin: 50px auto;
+        display: block;
+      }
+      #metawidget button {
+        display: block;
+        margin: 10px auto 0px;
+      }
+      #guest-table-list {
+        margin: 20px auto;
+        width: 80%;
+        max-width: 600px;
+        border-collapse: collapse;
+      }
+      #guest-table-list table,
+      #guest-table-list th,
+      #guest-table-list td {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+      #guest-table-list th {
+        background-color: #f2f2f2;
+      }
+
+      .flex-container {
+        display: flex; 
+        gap: 20px; 
+    }
+
+    .box {
+        flex: 1; 
+        border: 1px solid #ccc;
+    }
+
+    .box1 {
+        width: 30%;
+    }
+
+    .box2{
+        width: 70%;
+    }
+    </style>
+  </head>
+
+  <body ng-controller="guestController">
+    <div class="flex-container">
+        <div class="box box1">
+            <h1>Guest Form</h1>
+              <!-- Metawidget Form -->
+            <metawidget id="metawidget" ng-model="guest" config="metawidgetConfig">
+                <button ng-click="save()">Save</button>
+            </metawidget>
+        </div>
+        <div class="box box2">
+
+            <h1>Guest List</h1>
+            
+            <div id="guest-table-list"></div>
+
+        </div>
+    </div>
+
+
+    
+    <!-- External JS file for API and data handling -->
+    <script src="app.js"></script>
+
+    <script type="text/javascript">
+      angular.module("insigniaWeb", ["metawidget"]).controller("guestController", function ($scope) {
+        $scope.metawidgetConfig = {
+          inspector: new metawidget.inspector.JsonSchemaInspector({
+            properties: {
+              name: { type: "string", required: true },
+              emailAddress: { type: "string" },
+              address: { type: "string" },
+              country: { type: "string" },
+              state: { type: "string" },
+              phoneNumber: { type: "string" },
+            },
+          }),
+        };
+
+        // Call the external function in app.js
+        $scope.save = async function () {
+          try {
+            await saveGuest($scope.guest); // Defined in app.js
+            alert("Guest saved!");
+            $scope.guest = {}; // reset form
+            $scope.$apply();
+            loadGuests(); // reload table from app.js
+          } catch (err) {
+            console.error("Failed to save guest", err);
+            alert("Error saving guest. Check console for details.");
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
